@@ -22,6 +22,13 @@ public class Cart {
         return total;
     }
 
+    public Product findProductByIndex(int index) throws ProductNotFoundException {
+        if(index < 0 || index >= products.size()) {
+            throw new ProductNotFoundException("Product index: " + index + " - not found in cart.");
+        }
+        return products.get(index);
+    }
+
     public void printCart() {
         if(products.isEmpty()) {
             System.out.println("----Cart is empty");
